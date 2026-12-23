@@ -1,6 +1,6 @@
 // Cepsay uygulama kabuğu: yalnızca bu küçük sayfayı önbelleğe alır (çevrimdışıyken "bağlantı yok" ekranı için).
 // Uygulamanın kendisi ve verilerin her zaman canlı olarak cepsay.streamlit.app'ten gelir.
-const ONBELLEK = "cepsay-kabuk-v2";
+const ONBELLEK = "cepsay-kabuk-v3";
 const DOSYALAR = ["./", "./index.html", "./manifest.webmanifest", "../ikon.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(ONBELLEK).then((c) => c.addAll(DOSYALAR)).then(() => self.skipWaiting()));
