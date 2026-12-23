@@ -1,0 +1,26 @@
+{
+  "name": "Cepsay · Gelir Gider Takibi",
+  "short_name": "Cepsay",
+  "description": "Gelirini, giderini, bütçeni ve birikimlerini tek yerden takip et.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#12100E",
+  "theme_color": "#12100E",
+  "icons": [
+    {
+      "src": "../ikon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "id": "/uygulama/"
+}
