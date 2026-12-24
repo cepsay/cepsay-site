@@ -21,7 +21,7 @@
   <div class="kap">
     <a class="geri" href="index.html">← Ana sayfa</a>
     <h1>Gizlilik ve KVKK Aydınlatma Metni</h1>
-<p><strong>Son güncelleme:</strong> 23 Aralık 2026</p>
+<p><strong>Son güncelleme:</strong> 24 Aralık 2026</p>
 <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında, Cepsay'ı kullanırken kişisel verilerinin nasıl işlendiği hakkında seni bilgilendirmek için hazırlanmıştır.</p>
 <h3>1. Veri sorumlusu</h3>
 <p>Melike Bıdık · İletişim: <a href="mailto:cepsayy@gmail.com">cepsayy@gmail.com</a></p>
@@ -29,6 +29,7 @@
 <ul>
 <li><strong>Hesap bilgileri:</strong> kullanıcı adı, e-posta adresi, şifrenin geri çevrilemez özeti (şifrenin kendisi saklanmaz).</li>
 <li><strong>Uygulamaya girdiğin finansal kayıtlar:</strong> gelir ve giderler, kategoriler, açıklamalar, bütçeler, birikim hedefleri, borç/alacak kayıtları, transferler ve tekrarlayan işlemler.</li>
+<li><strong>Ortak bütçe kayıtları:</strong> ortak bütçelere eklediğin harcama ve ödemeler. Bunları ve kullanıcı adını aynı bütçenin diğer üyeleri de görür.</li>
 <li><strong>Güvenlik kayıtları:</strong> hesap açma ve şifre sıfırlama isteklerinde bağlantı (IP) adresi; hatalı giriş denemesi sayısı.</li>
 <li><strong>Ödeme kayıtları</strong> (ücretli plan başladığında): sipariş tutarı, tarihi ve ödeme kuruluşunun işlem numarası. Kart bilgilerin Cepsay'a ulaşmaz, doğrudan ödeme kuruluşunca işlenir.</li>
 </ul>
@@ -37,21 +38,22 @@
 <li>Hesabını oluşturmak, uygulamayı sana sunmak ve kayıtlarını saklamak (KVKK md. 5/2-c: sözleşmenin kurulması ve ifası).</li>
 <li>Hesabını ve hizmeti kötüye kullanıma karşı korumak: sahte hesap ve şifre sıfırlama sınırları (md. 5/2-f: meşru menfaat).</li>
 <li>Şifre sıfırlama kodu ve hizmetle ilgili zorunlu bildirimleri e-postayla göndermek (md. 5/2-c).</li>
+<li>Ayarlar'dan açtıysan ödeme hatırlatması, kayıt hatırlatması ve ay sonu özeti e-postalarını göndermek (md. 5/1: açık rıza). İstediğin an Ayarlar'dan kapatabilirsin.</li>
 <li>Yasal yükümlülüklerimizi yerine getirmek, örneğin ödeme ve fatura kayıtlarının saklanması (md. 5/2-ç).</li>
 </ul>
 <p>Finansal kayıtların reklam, profilleme ya da üçüncü kişilere satış amacıyla kullanılmaz.</p>
 <h3>4. Kimlere aktarılır?</h3>
-<p>Veriler yalnızca hizmetin çalışması için gerekli olan hizmet sağlayıcılarla paylaşılır: uygulamanın çalıştığı barındırma hizmeti (Streamlit Community Cloud, Snowflake Inc.), kayıtlarının saklandığı veri depolama hizmeti (Supabase Inc.), e-posta gönderim hizmeti ve (ücretli plan başladığında) ödeme kuruluşu.</p>
+<p>Veriler yalnızca hizmetin çalışması için gerekli olan hizmet sağlayıcılarla paylaşılır: uygulamanın çalıştığı barındırma hizmeti (Streamlit Community Cloud, Snowflake Inc.), kayıtlarının saklandığı veri depolama hizmeti (Supabase Inc.), e-posta gönderim hizmeti (Brevo), hatırlatma e-postalarını hazırlayan zamanlanmış görevin çalıştığı hizmet (GitHub, Inc.) ve (ücretli plan başladığında) ödeme kuruluşu.</p>
 <p><strong>Yurt dışına aktarım:</strong> Barındırma ve veri depolama sağlayıcılarının sunucuları Türkiye dışında bulunduğundan, hesap bilgilerin ve finansal kayıtların yurt dışındaki sunucularda işlenir ve saklanır. Bu aktarım, KVKK md. 9'da öngörülen şartlara ve güvencelere uygun olarak yapılır. Veriler aktarım sırasında şifreli bağlantı (HTTPS) üzerinden iletilir ve yalnızca hizmetin sunulması amacıyla kullanılır. Yetkili kamu kurumlarının yasal talepleri saklıdır.</p>
 <h3>5. Ne kadar süre saklanır?</h3>
 <ul>
-<li>Hesap ve finansal kayıtların: hesabını silene kadar. Hesabını sildiğinde hesabın ve tüm kayıtların kalıcı olarak silinir.</li>
+<li>Hesap ve finansal kayıtların: hesabını silene kadar. Hesabını sildiğinde hesabın ve kişisel kayıtların kalıcı olarak silinir. Ortak bütçelere eklediğin harcamalar, adın ve hesap bilgin silinerek diğer üyelerde kalır.</li>
 <li>Hesap açma ve şifre sıfırlama güvenlik kayıtları: en fazla 24 saat; şifre sıfırlama kodu: 15 dakika.</li>
 <li>Ödeme kayıtları: ilgili mevzuatın öngördüğü süre boyunca; hesap silindikten sonra kimliğinle ilişkilendirilmeden.</li>
 </ul>
 <h3>6. Hakların (KVKK md. 11)</h3>
 <p>Verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı kişileri bilme, eksik ya da yanlış işlenmişse düzeltilmesini, silinmesini veya yok edilmesini isteme, bu işlemlerin aktarılan kişilere bildirilmesini isteme, otomatik analiz sonucu aleyhine bir sonuç çıkmasına itiraz etme ve zarara uğradıysan giderilmesini talep etme hakların vardır.</p>
-<p>Hesabını ve tüm verilerini uygulamada <strong>Hesabım → Hesabımı sil</strong> bölümünden kendin silebilir, kayıtlarını <strong>Veri yönetimi → Yedek indir</strong> ile indirebilirsin. Diğer talepler için <a href="mailto:cepsayy@gmail.com">cepsayy@gmail.com</a> adresine yazabilirsin; başvurun en geç 30 gün içinde yanıtlanır.</p>
+<p>Hesabını ve kişisel verilerini uygulamada <strong>Hesabım → Hesabımı sil</strong> bölümünden kendin silebilir, kayıtlarını <strong>Veri yönetimi → Yedek indir</strong> ile indirebilirsin. Diğer talepler için <a href="mailto:cepsayy@gmail.com">cepsayy@gmail.com</a> adresine yazabilirsin; başvurun en geç 30 gün içinde yanıtlanır.</p>
   </div>
 </main>
 <footer class="alt">
