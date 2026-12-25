@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cepsay · Uygulama</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://cepsay.com.tr/uygulama/">
+<meta name="description" content="Gelirini, giderini, bütçeni ve birikimlerini tek yerden takip et.">
+<meta name="theme-color" content="#12100E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cepsay">
+<style>
+  html, body { margin: 0; height: 100%; background: #12100E; overflow: hidden; }
+  /* Streamlit'in alttaki "Built with Streamlit · Fullscreen" şeridi ekranın dışında kalsın diye
+     çerçeve görünür alandan 48px uzun; şerit aşağıda kesilir, uygulamanın kendisi içeride kaydırılır. */
+  iframe { position: fixed; top: 0; left: 0; width: 100%; height: calc(100% + 48px); border: 0; background: #F6F3EC;
+           padding-top: env(safe-area-inset-top); box-sizing: border-box; }
+  #acilis { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+            background: radial-gradient(circle at 50% 40%, #2A2219 0%, #12100E 70%); color: #fff;
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif; transition: opacity .5s ease; z-index: 2; }
+  #acilis img { width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+  #acilis b { font-size: 28px; letter-spacing: -.02em; }
+  #acilis span { font-size: 13px; color: rgba(255,255,255,.6); }
+  .cubuk { width: 140px; height: 3px; border-radius: 9px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .cubuk i { display: block; height: 100%; width: 40%; background: #D4AA5A; border-radius: 9px; animation: kay 1.2s ease-in-out infinite; }
+  @keyframes kay { from { transform: translateX(-100%) } to { transform: translateX(260%) } }
+  [hidden] { display: none !important; }
+  #yenile { font: 700 15px system-ui, sans-serif; color: #12100E; background: #D4AA5A; border: 0; padding: 12px 22px; border-radius: 12px; }
+  #yok { position: fixed; top: 0; left: 0; right: 0; z-index: 3; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; text-align: center;
+         background: #7A2E1C; color: #fff; font: 600 14px/1.4 system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<div id="acilis"><img src="../ikon.png" alt=""><b>Cepsay</b><div class="cubuk"><i></i></div><span id="durum" role="status">Hazırlanıyor…</span><button id="yenile" type="button" hidden>Yeniden dene</button></div>
+<div id="yok" role="status" hidden>İnternet bağlantısı yok. Bağlantı gelince kaldığın yerden devam edersin.</div>
+<iframe id="uygulama" title="Cepsay" allow="camera; clipboard-write" src="https://cepsay.streamlit.app/?embed=true&embed_options=hide_loading_screen"></iframe>
+<script>
+  const UYGULAMA = "https://cepsay.streamlit.app";
+  const cerceve = document.getElementById("uygulama"), acilis = document.getElementById("acilis");
+  const yazi = document.getElementById("durum"), serit = document.getElementById("yok");
+  let hazir = false, gizlendi = 0, sayaclar = [];
+
+  // Açılış ekranı, uygulama gerçekten hazır olana kadar durur; boş ekran görünmez.
+  function acilisiGoster() {
+    hazir = false; acilis.hidden = false; acilis.style.opacity = "1"; yazi.textContent = "Hazırlanıyor…";
+    document.getElementById("yenile").hidden = true;
+    sayaclar.forEach(clearTimeout);
+    sayaclar = [
+      setTimeout(() => { yazi.textContent = "Biraz uzun sürdü, neredeyse hazır…"; }, 8000),
+      setTimeout(() => { document.getElementById("yenile").hidden = false; }, 15000),
+      setTimeout(kapat, 30000)            // uygulama uykudaysa Streamlit'in "uyandır" düğmesi görünsün
+    ];
+  }
+  // Uygulama "hazırım" diyemezse (ör. eski sürüm) sayfa yüklendikten bir süre sonra ekran yine de açılır.
+  cerceve.addEventListener("load", () => { if (!hazir) sayaclar.push(setTimeout(kapat, 9000)); });
+  function kapat() {
+    sayaclar.forEach(clearTimeout); acilis.style.opacity = "0";
+    setTimeout(() => { if (acilis.style.opacity === "0") acilis.hidden = true; }, 500);
+  }
+  function yenidenAc() { acilisiGoster(); cerceve.src = cerceve.src; }
+
+  // Uygulamayla konuşma: "hazırım" bilgisi ve PIN için cihaz anahtarı. Yalnızca kendi uygulamamızdan kabul edilir.
+  const AD = "cepsay_cihaz";
+  window.addEventListener("message", (e) => {
+    if (e.origin !== UYGULAMA || !e.data || !e.data.cepsay) return;
+    if (e.data.cepsay === "hazir") { if (!hazir) { hazir = true; setTimeout(kapat, 500); } }
+    else if (e.data.cepsay === "oku") {
+      let v = ""; try { v = localStorage.getItem(AD) || ""; } catch (h) {}
+      e.source.postMessage({ cepsay: "anahtar", deger: v }, e.origin);
+    } else if (e.data.cepsay === "yaz") {
+      const v = String(e.data.deger || "").slice(0, 100);
+      try { v ? localStorage.setItem(AD, v) : localStorage.removeItem(AD); } catch (h) {}
+    }
+  });
+
+  // İnternet gidince ince bir şerit çıkar. Gelince uygulama kaldığı yerden devam eder, baştan yüklenmez.
+  const baglanti = () => { serit.hidden = navigator.onLine; };
+  window.addEventListener("offline", baglanti);
+  window.addEventListener("online", () => { baglanti(); if (!hazir) yenidenAc(); });
+
+  // Uygulama 2 dakikadan uzun arka planda kaldıysa sunucu bağlantısı kopmuştur; donuk ekran yerine tazelenir.
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { gizlendi = Date.now(); return; }
+    if (gizlendi && Date.now() - gizlendi > 120000 && navigator.onLine) yenidenAc();
+    gizlendi = 0;
+  });
+
+  document.getElementById("yenile").addEventListener("click", yenidenAc);
+  acilisiGoster(); baglanti();
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
