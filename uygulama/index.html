@@ -37,6 +37,7 @@
   #acilis #durum { font-size: 14px; color: #B4B3A6; animation: gel .5s 2.4s both; }
   @keyframes gel { from { opacity: 0 } }
   @media (prefers-reduced-motion: reduce) { .cizgi, #acilis #durum { animation: none } }
+  iframe.dogrudan { height: 100%; }      /* şerit yok, taşırmaya gerek kalmaz */
   [hidden] { display: none !important; }
   #yenile { font: 700 15px system-ui, sans-serif; color: #12100E; background: #E0BD74; border: 0; min-height: 46px; padding: 12px 22px; border-radius: 12px; }
   #yok { position: fixed; top: 0; left: 0; right: 0; z-index: 3; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; text-align: center;
@@ -46,12 +47,21 @@
 <body>
 <div id="acilis"><b>Cepsay<i></i></b><div class="cizgi"></div><div class="alt"><span id="durum" role="status">Hazırlanıyor…</span><button id="yenile" type="button" hidden>Yeniden dene</button></div></div>
 <div id="yok" role="status" hidden>İnternet bağlantısı yok. Bağlantı gelince kaldığın yerden devam edersin.</div>
-<iframe id="uygulama" title="Cepsay" allow="camera; clipboard-write" src="https://cepsay.streamlit.app/?embed=true&embed_options=hide_loading_screen"></iframe>
+<iframe id="uygulama" title="Cepsay" allow="camera; clipboard-write"></iframe>
 <script>
   const UYGULAMA = "https://cepsay.streamlit.app";
   const cerceve = document.getElementById("uygulama"), acilis = document.getElementById("acilis");
   const yazi = document.getElementById("durum"), serit = document.getElementById("yok");
   let hazir = false, gizlendi = 0, basla = 0, sayaclar = [];
+
+  // iPad ve iPhone'da (Safari) Streamlit'in sarmalayan sayfası yüksekliği yanlış hesaplayıp uygulamayı ince bir
+  // şeride sıkıştırıyor. Orada uygulama sarmalayıcı olmadan açılır; 14 sn'de hazır olmazsa (ör. uykudaysa) eski yola dönülür.
+  const SECENEK = "?embed=true&embed_options=hide_loading_screen";
+  let dogrudan = /iP(ad|hone|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  function yukle() {
+    cerceve.className = dogrudan ? "dogrudan" : "";
+    cerceve.src = UYGULAMA + (dogrudan ? "/~/+/" : "/") + SECENEK;
+  }
 
   // Açılış ekranı, uygulama gerçekten hazır olana kadar durur; boş ekran görünmez.
   function acilisiGoster() {
@@ -61,16 +71,17 @@
     sayaclar = [
       setTimeout(() => { yazi.textContent = "Biraz uzun sürdü, neredeyse hazır…"; }, 8000),
       setTimeout(() => { document.getElementById("yenile").hidden = false; }, 15000),
+      setTimeout(() => { if (dogrudan && !hazir) { dogrudan = false; yenidenAc(); } }, 14000),
       setTimeout(kapat, 30000)            // uygulama uykudaysa Streamlit'in "uyandır" düğmesi görünsün
     ];
   }
   // Uygulama "hazırım" diyemezse (ör. eski sürüm) sayfa yüklendikten bir süre sonra ekran yine de açılır.
-  cerceve.addEventListener("load", () => { if (!hazir) sayaclar.push(setTimeout(kapat, 9000)); });
+  cerceve.addEventListener("load", () => { if (!hazir && !dogrudan) sayaclar.push(setTimeout(kapat, 9000)); });
   function kapat() {
     sayaclar.forEach(clearTimeout); acilis.style.opacity = "0";
     setTimeout(() => { if (acilis.style.opacity === "0") acilis.hidden = true; }, 500);
   }
-  function yenidenAc() { acilisiGoster(); cerceve.src = cerceve.src; }
+  function yenidenAc() { acilisiGoster(); yukle(); }
 
   // Uygulamayla konuşma: "hazırım" bilgisi ve PIN için cihaz anahtarı. Yalnızca kendi uygulamamızdan kabul edilir.
   const AD = "cepsay_cihaz";
@@ -99,7 +110,7 @@
   });
 
   document.getElementById("yenile").addEventListener("click", yenidenAc);
-  acilisiGoster(); baglanti();
+  yenidenAc(); baglanti();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
