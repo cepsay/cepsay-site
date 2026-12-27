@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://cepsay.com.tr/uygulama/">
 <meta name="description" content="Gelirini, giderini, bütçeni ve birikimlerini tek yerden takip et.">
-<meta name="theme-color" content="#12100E">
+<meta name="theme-color" content="#0A0F11">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -16,39 +16,46 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cepsay">
 <style>
-  html, body { margin: 0; height: 100%; background: #12100E; overflow: hidden; }
+  html, body { margin: 0; height: 100%; background: #0A0F11; overflow: hidden; }
   /* Streamlit'in alttaki "Built with Streamlit · Fullscreen" şeridi ekranın dışında kalsın diye
      çerçeve görünür alandan 48px uzun; şerit aşağıda kesilir, uygulamanın kendisi içeride kaydırılır. */
-  iframe { position: fixed; top: 0; left: 0; width: 100%; height: calc(100% + 48px); border: 0; background: #F6F3EC;
+  iframe { position: fixed; top: 0; left: 0; width: 100%; height: calc(100% + 48px); border: 0; background: #0A0F11;
            padding-top: env(safe-area-inset-top); box-sizing: border-box; }
-  #acilis { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
-            background: radial-gradient(circle at 50% 40%, #2A2219 0%, #12100E 70%); color: #fff;
-            font-family: system-ui, -apple-system, "Segoe UI", sans-serif; transition: opacity .5s ease; z-index: 2; }
-  #acilis img { width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
-  #acilis b { font-size: 28px; letter-spacing: -.02em; }
-  #acilis span { font-size: 13px; color: rgba(255,255,255,.6); }
-  .cubuk { width: 140px; height: 3px; border-radius: 9px; background: rgba(255,255,255,.12); overflow: hidden; }
-  .cubuk i { display: block; height: 100%; width: 40%; background: #D4AA5A; border-radius: 9px; animation: kay 1.2s ease-in-out infinite; }
-  @keyframes kay { from { transform: translateX(-100%) } to { transform: translateX(260%) } }
+  @font-face { font-family: "Cepsay Marka"; src: url(data:font/woff2;base64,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) format("woff2"); }
+  /* Açılış: cepsay.com.tr ile aynı. Çizgi ortadan yanlara açılır, uygulama hazır olana kadar hafifçe parlar. */
+  #acilis { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 20px; z-index: 2;
+            background: radial-gradient(70vmax 46vmax at 50% 50%, #2A2116, #0A0F11 72%); color: #F3E8D2;
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif; transition: opacity .5s ease; }
+  #acilis b { font: 400 clamp(66px, 10vw, 104px)/1 "Cepsay Marka", Georgia, serif; letter-spacing: -.01em; }
+  #acilis b i { display: inline-block; width: .13em; height: .13em; margin-left: .07em; border-radius: 50%; background: #E0BD74; }
+  .cizgi { width: clamp(230px, 24vw, 330px); height: 2px; background: #E0BD74; box-shadow: 0 0 22px rgba(224,189,116,.7);
+           animation: ciz 1.3s .2s cubic-bezier(.5,0,.15,1) both, parla 1.8s 1.6s ease-in-out infinite alternate; }
+  @keyframes ciz { from { clip-path: inset(-20px 50%) } to { clip-path: inset(-20px 0) } }
+  @keyframes parla { to { opacity: .35 } }
+  /* Yazı ve düğme çizginin altında yer kaplamadan durur, Cepsay yazısı yerinden oynamaz */
+  .alt { position: absolute; top: calc(50% + 84px); left: 20px; right: 20px; display: grid; justify-items: center; gap: 18px; text-align: center; }
+  #acilis #durum { font-size: 14px; color: #B4B3A6; animation: gel .5s 2.4s both; }
+  @keyframes gel { from { opacity: 0 } }
+  @media (prefers-reduced-motion: reduce) { .cizgi, #acilis #durum { animation: none } }
   [hidden] { display: none !important; }
-  #yenile { font: 700 15px system-ui, sans-serif; color: #12100E; background: #D4AA5A; border: 0; padding: 12px 22px; border-radius: 12px; }
+  #yenile { font: 700 15px system-ui, sans-serif; color: #12100E; background: #E0BD74; border: 0; min-height: 46px; padding: 12px 22px; border-radius: 12px; }
   #yok { position: fixed; top: 0; left: 0; right: 0; z-index: 3; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; text-align: center;
          background: #7A2E1C; color: #fff; font: 600 14px/1.4 system-ui, sans-serif; }
 </style>
 </head>
 <body>
-<div id="acilis"><img src="../ikon.png" alt=""><b>Cepsay</b><div class="cubuk"><i></i></div><span id="durum" role="status">Hazırlanıyor…</span><button id="yenile" type="button" hidden>Yeniden dene</button></div>
+<div id="acilis"><b>Cepsay<i></i></b><div class="cizgi"></div><div class="alt"><span id="durum" role="status">Hazırlanıyor…</span><button id="yenile" type="button" hidden>Yeniden dene</button></div></div>
 <div id="yok" role="status" hidden>İnternet bağlantısı yok. Bağlantı gelince kaldığın yerden devam edersin.</div>
 <iframe id="uygulama" title="Cepsay" allow="camera; clipboard-write" src="https://cepsay.streamlit.app/?embed=true&embed_options=hide_loading_screen"></iframe>
 <script>
   const UYGULAMA = "https://cepsay.streamlit.app";
   const cerceve = document.getElementById("uygulama"), acilis = document.getElementById("acilis");
   const yazi = document.getElementById("durum"), serit = document.getElementById("yok");
-  let hazir = false, gizlendi = 0, sayaclar = [];
+  let hazir = false, gizlendi = 0, basla = 0, sayaclar = [];
 
   // Açılış ekranı, uygulama gerçekten hazır olana kadar durur; boş ekran görünmez.
   function acilisiGoster() {
-    hazir = false; acilis.hidden = false; acilis.style.opacity = "1"; yazi.textContent = "Hazırlanıyor…";
+    hazir = false; basla = Date.now(); acilis.hidden = false; acilis.style.opacity = "1"; yazi.textContent = "Hazırlanıyor…";
     document.getElementById("yenile").hidden = true;
     sayaclar.forEach(clearTimeout);
     sayaclar = [
@@ -69,7 +76,7 @@
   const AD = "cepsay_cihaz";
   window.addEventListener("message", (e) => {
     if (e.origin !== UYGULAMA || !e.data || !e.data.cepsay) return;
-    if (e.data.cepsay === "hazir") { if (!hazir) { hazir = true; setTimeout(kapat, 500); } }
+    if (e.data.cepsay === "hazir") { if (!hazir) { hazir = true; setTimeout(kapat, Math.max(500, 1900 - (Date.now() - basla)));   /* çizgi açılmadan kapanmasın */ } }
     else if (e.data.cepsay === "oku") {
       let v = ""; try { v = localStorage.getItem(AD) || ""; } catch (h) {}
       e.source.postMessage({ cepsay: "anahtar", deger: v }, e.origin);
