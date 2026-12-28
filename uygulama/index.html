@@ -17,13 +17,18 @@
 <meta name="apple-mobile-web-app-title" content="Cepsay">
 <style>
   html, body { margin: 0; height: 100%; background: #0A0F11; overflow: hidden; }
-  /* Streamlit'in alttaki "Built with Streamlit · Fullscreen" şeridi ekranın dışında kalsın diye
-     çerçeve görünür alandan 48px uzun; şerit aşağıda kesilir, uygulamanın kendisi içeride kaydırılır. */
-  iframe { position: fixed; top: 0; left: 0; width: 100%; height: calc(100% + 48px); border: 0; background: #0A0F11;
-           padding-top: env(safe-area-inset-top); box-sizing: border-box; }
+  /* --boy: ekranın gerçek boyu (iPhone ana ekran uygulamasında betik düzeltir). --ust / --alt: çentik ve alttaki çizgi payı. */
+  :root { --boy: 100%; --ust: env(safe-area-inset-top, 0px); --alt: 0px; }
+  @media (max-width: 640px) { :root { --alt: max(0px, env(safe-area-inset-bottom, 0px) - 10px); } }
+  #alan { position: fixed; top: 0; left: 0; right: 0; height: var(--boy); box-sizing: border-box; padding: var(--ust) 0 var(--alt);
+          background: linear-gradient(#0A0F11 50%, #0A181E 50%); overflow: hidden; }
+  #pencere { position: relative; width: 100%; height: 100%; overflow: hidden; }
+  /* Streamlit'in sarmalayan sayfasında dört yanda 2px çerçeve, altta 32px "Built with Streamlit" şeridi var;
+     ikisi de tam ölçüsüyle görünür alanın dışında kalır. Fazlası alttaki menüyü keser. */
+  iframe { position: absolute; top: -2px; left: -2px; width: calc(100% + 4px); height: calc(100% + 36px); border: 0; background: #0A0F11; }
   @font-face { font-family: "Cepsay Marka"; src: url(data:font/woff2;base64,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) format("woff2"); }
   /* Açılış: cepsay.com.tr ile aynı. Çizgi ortadan yanlara açılır, uygulama hazır olana kadar hafifçe parlar. */
-  #acilis { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 20px; z-index: 2;
+  #acilis { position: fixed; top: 0; left: 0; right: 0; height: var(--boy); display: grid; place-content: center; justify-items: center; gap: 20px; z-index: 2;
             background: radial-gradient(70vmax 46vmax at 50% 50%, #2A2116, #0A0F11 72%); color: #F3E8D2;
             font-family: system-ui, -apple-system, "Segoe UI", sans-serif; transition: opacity .5s ease; }
   #acilis b { font: 400 clamp(66px, 10vw, 104px)/1 "Cepsay Marka", Georgia, serif; letter-spacing: -.01em; }
@@ -37,7 +42,7 @@
   #acilis #durum { font-size: 14px; color: #B4B3A6; animation: gel .5s 2.4s both; }
   @keyframes gel { from { opacity: 0 } }
   @media (prefers-reduced-motion: reduce) { .cizgi, #acilis #durum { animation: none } }
-  iframe.dogrudan { height: 100%; }      /* şerit yok, taşırmaya gerek kalmaz */
+  iframe.dogrudan { top: 0; left: 0; width: 100%; height: 100%; }      /* çerçeve ve şerit yok, taşırmaya gerek kalmaz */
   [hidden] { display: none !important; }
   #yenile { font: 700 15px system-ui, sans-serif; color: #12100E; background: #E0BD74; border: 0; min-height: 46px; padding: 12px 22px; border-radius: 12px; }
   #yok { position: fixed; top: 0; left: 0; right: 0; z-index: 3; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; text-align: center;
@@ -47,7 +52,7 @@
 <body>
 <div id="acilis"><b>Cepsay<i></i></b><div class="cizgi"></div><div class="alt"><span id="durum" role="status">Hazırlanıyor…</span><button id="yenile" type="button" hidden>Yeniden dene</button></div></div>
 <div id="yok" role="status" hidden>İnternet bağlantısı yok. Bağlantı gelince kaldığın yerden devam edersin.</div>
-<iframe id="uygulama" title="Cepsay" allow="camera; clipboard-write"></iframe>
+<div id="alan"><div id="pencere"><iframe id="uygulama" title="Cepsay" allow="camera; clipboard-write"></iframe></div></div>
 <script>
   const UYGULAMA = "https://cepsay.streamlit.app";
   const cerceve = document.getElementById("uygulama"), acilis = document.getElementById("acilis");
@@ -58,6 +63,23 @@
   // şeride sıkıştırıyor. Orada uygulama sarmalayıcı olmadan açılır; 14 sn'de hazır olmazsa (ör. uykudaysa) eski yola dönülür.
   const SECENEK = "?embed=true&embed_options=hide_loading_screen";
   let dogrudan = /iP(ad|hone|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  // iPhone'da ana ekrandan açılınca sayfanın boyu, saat çubuğu kadar kısa hesaplanıyor ve altta boşluk kalıyor.
+  // Sayfa çentiğin altına uzanıyorsa (üst pay > 0) ekranın gerçek boyu kullanılır.
+  function boyuAyarla() {
+    let boy = "100%";
+    if (navigator.standalone === true) {
+      const p = document.createElement("i"); p.style.cssText = "position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)";
+      document.body.appendChild(p); const ust = p.offsetHeight; p.remove();
+      const dik = innerHeight >= innerWidth;
+      if (ust > 0 && dik) boy = Math.max(innerHeight, screen.width, screen.height) + "px";
+    }
+    document.documentElement.style.setProperty("--boy", boy);
+  }
+  boyuAyarla();
+  window.addEventListener("resize", boyuAyarla);
+  window.addEventListener("pageshow", boyuAyarla);
+  window.addEventListener("orientationchange", () => setTimeout(boyuAyarla, 300));
+
   function yukle() {
     cerceve.className = dogrudan ? "dogrudan" : "";
     cerceve.src = UYGULAMA + (dogrudan ? "/~/+/" : "/") + SECENEK;
