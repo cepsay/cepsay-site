@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Cepsay">
 <style>
   html, body { margin: 0; height: 100%; background: #0A0F11; overflow: hidden; }
@@ -82,6 +82,9 @@
     document.documentElement.style.setProperty("--boy", boy);
   }
   boyuAyarla();
+  // iPhone çentik payını sayfa açıldıktan biraz sonra bildiriyor; ilk saniyelerde birkaç kez yeniden ölçülür.
+  [50, 200, 500, 1000, 2000, 4000].forEach((ms) => setTimeout(boyuAyarla, ms));
+  window.addEventListener("load", boyuAyarla);
   // Belge ekrandan uzun sayıldığı için kayabilir; klavye açık değilken başa döndürülür.
   window.addEventListener("scroll", () => {
     const v = window.visualViewport;
