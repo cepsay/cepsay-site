@@ -17,11 +17,16 @@
 <meta name="apple-mobile-web-app-title" content="Cepsay">
 <style>
   html, body { margin: 0; height: 100%; background: #0A0F11; overflow: hidden; }
-  /* --boy: ekranın gerçek boyu (iPhone ana ekran uygulamasında betik düzeltir). --ust / --alt: çentik ve alttaki çizgi payı. */
-  :root { --boy: 100%; --ust: env(safe-area-inset-top, 0px); --alt: 0px; }
-  @media (max-width: 640px) { :root { --alt: max(0px, env(safe-area-inset-bottom, 0px) - 10px); } }
-  #alan { position: fixed; top: 0; left: 0; right: 0; height: var(--boy); box-sizing: border-box; padding: var(--ust) 0 var(--alt);
-          background: linear-gradient(#0A0F11 50%, #0A181E 50%); overflow: hidden; }
+  /* --boy: ekranın gerçek boyu (iPhone ana ekran uygulamasında betik düzeltir). --ust: çentik ve saat çubuğu payı.
+     Alttaki çizginin payını uygulamanın kendi menüsü bırakır; burada ayrıca bırakılmaz. */
+  :root { --boy: 100%; --ust: env(safe-area-inset-top, 0px); }
+  #alan { position: fixed; top: 0; left: 0; right: 0; height: var(--boy); box-sizing: border-box; padding: var(--ust) 0 0;
+          background: #0A0F11; overflow: hidden; }
+  /* iPhone, ana ekrandan: görünür alan saat çubuğu kadar kısa sayılır ve "fixed" ya da kırpılan içerik o çizginin altına
+     çizilmez. Bu yüzden belgenin kendisi ekran boyuna uzatılır ve içerik belgenin içinde ("absolute") durur. */
+  html.anaekran { height: var(--boy); min-height: var(--boy); overflow: visible; overscroll-behavior: none; }
+  html.anaekran body { position: relative; height: var(--boy); overflow: visible; overscroll-behavior: none; }
+  html.anaekran #alan, html.anaekran #acilis { position: absolute; }
   #pencere { position: relative; width: 100%; height: 100%; overflow: hidden; }
   /* Streamlit'in sarmalayan sayfasında dört yanda 2px çerçeve, altta 32px "Built with Streamlit" şeridi var;
      ikisi de tam ölçüsüyle görünür alanın dışında kalır. Fazlası alttaki menüyü keser. */
@@ -66,16 +71,22 @@
   // iPhone'da ana ekrandan açılınca sayfanın boyu, saat çubuğu kadar kısa hesaplanıyor ve altta boşluk kalıyor.
   // Sayfa çentiğin altına uzanıyorsa (üst pay > 0) ekranın gerçek boyu kullanılır.
   function boyuAyarla() {
-    let boy = "100%";
+    let boy = "100%", ana = false;
     if (navigator.standalone === true) {
       const p = document.createElement("i"); p.style.cssText = "position:fixed;visibility:hidden;height:env(safe-area-inset-top,0px)";
       document.body.appendChild(p); const ust = p.offsetHeight; p.remove();
       const dik = innerHeight >= innerWidth;
-      if (ust > 0 && dik) boy = Math.max(innerHeight, screen.width, screen.height) + "px";
+      if (ust > 0 && dik) { boy = Math.max(innerHeight, screen.width, screen.height) + "px"; ana = true; }
     }
+    document.documentElement.classList.toggle("anaekran", ana);
     document.documentElement.style.setProperty("--boy", boy);
   }
   boyuAyarla();
+  // Belge ekrandan uzun sayıldığı için kayabilir; klavye açık değilken başa döndürülür.
+  window.addEventListener("scroll", () => {
+    const v = window.visualViewport;
+    if (document.documentElement.classList.contains("anaekran") && scrollY && (!v || v.height > innerHeight - 100)) scrollTo(0, 0);
+  }, { passive: true });
   window.addEventListener("resize", boyuAyarla);
   window.addEventListener("pageshow", boyuAyarla);
   window.addEventListener("orientationchange", () => setTimeout(boyuAyarla, 300));
