@@ -57,7 +57,8 @@
   #uyku[hidden] { display: none; }
   #uyku div { max-width: 520px; margin: 0 auto; }
   #uyku h2 { margin: 0 0 8px; font-size: 21px; line-height: 1.3; color: #F1D9A2; }
-  #uyku p { margin: 0 0 18px; }
+  #uyku p { margin: 0 0 8px; } #uyku button { margin-top: 10px; margin-right: 6px; }
+  #uykudene { background: none; color: #F1D9A2; border: 1px solid #E0BD74; }
   #uyku button { font: inherit; font-weight: 600; min-height: 48px; padding: 0 22px; border-radius: 12px; cursor: pointer; }
   #bastim { background: #E0BD74; color: #17120A; border: 0; } #uykukapat { background: none; color: #D5DCDA; border: 0; }
   #yok { position: fixed; top: 0; left: 0; right: 0; z-index: 3; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; text-align: center;
@@ -68,9 +69,10 @@
 <div id="acilis"><b>Cepsay<i></i></b><div class="cizgi"></div><div class="alt"><span id="durum" role="status">Hazırlanıyor…</span><button id="yenile" type="button" hidden>Yeniden dene</button></div></div>
 <div id="yok" role="status" hidden>İnternet bağlantısı yok. Bağlantı gelince kaldığın yerden devam edersin.</div>
 <div id="uyku" role="region" aria-labelledby="uykubaslik" hidden><div>
-  <h2 id="uykubaslik">Cepsay uykuya dalmış</h2>
-  <p>Uzun süre kimse girmeyince uygulama dinlenmeye geçiyor. Yukarıdaki <b>mavi düğmeye</b> bas, bir iki dakikada uyanır. Kayıtların güvende.</p>
-  <button id="bastim" type="button">Mavi düğmeye bastım</button> <button id="uykukapat" type="button">Kapat</button>
+  <h2 id="uykubaslik">Cepsay henüz açılmadı</h2>
+  <p>Yukarıda <b>mavi düğme varsa</b> uygulama uykuya dalmıştır. Ona bas, bir iki dakikada uyanır.</p>
+  <p><b>Mavi düğme yoksa</b> internetin yavaş olabilir, yeniden dene. Kayıtların güvende.</p>
+  <button id="bastim" type="button">Mavi düğmeye bastım</button> <button id="uykudene" type="button">Yeniden dene</button> <button id="uykukapat" type="button">Kapat</button>
 </div></div>
 <div id="alan"><div id="pencere"><iframe id="uygulama" title="Cepsay" allow="camera; clipboard-write"></iframe></div></div>
 <script>
@@ -129,7 +131,7 @@
     ];
   }
   // Uygulama "hazırım" diyemezse (ör. eski sürüm) sayfa yüklendikten bir süre sonra ekran yine de açılır.
-  cerceve.addEventListener("load", () => { if (!hazir && !dogrudan && !uyandiriliyor) sayaclar.push(setTimeout(uykuyuGoster, 9000)); });
+  cerceve.addEventListener("load", () => { if (!hazir && !dogrudan && !uyandiriliyor) sayaclar.push(setTimeout(uykuyuGoster, 14000)); });
   function kapat() {
     sayaclar.forEach(clearTimeout); acilis.style.opacity = "0";
     setTimeout(() => { if (acilis.style.opacity === "0") acilis.hidden = true; }, 500);
@@ -138,6 +140,8 @@
   let uyandiriliyor = false;
   function uykuyuGoster() { if (hazir) return; uyandiriliyor = false; uyuyordu = true; kapat(); uyku.hidden = false; cerceve.classList.add("uykuda"); }
   document.getElementById("uykukapat").addEventListener("click", () => { uyku.hidden = true; });
+  // Mavi düğme yoksa uygulama uyanıktır, yalnızca geç gelmiştir: baştan ve asıl yoldan açılır.
+  document.getElementById("uykudene").addEventListener("click", () => { uyuyordu = false; dogrudan = APPLE; yenidenAc(); });
   document.getElementById("bastim").addEventListener("click", () => {
     acilisiGoster(); sayaclar.forEach(clearTimeout); uyandiriliyor = true;
     yazi.textContent = "Cepsay uyanıyor, bir iki dakika sürebilir…";
