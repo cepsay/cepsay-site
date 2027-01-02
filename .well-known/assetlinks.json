@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "tr.com.cepsay",
+      "sha256_cert_fingerprints": [
+        "98:32:AF:51:A3:6B:0D:35:0F:43:6F:0C:7F:66:CB:7E:1F:AB:B9:65:BF:92:89:D5:37:98:40:81:CF:65:FA:D0",
+        "4C:BD:F4:13:BC:DD:FA:EB:80:00:92:42:DD:F3:FF:DA:51:CF:86:93:6C:00:39:C2:F0:60:F9:8A:9C:BE:76:43",
+        "AD:F0:AC:E2:C5:7E:C0:EB:3D:55:19:61:37:52:A1:C3:78:57:C2:E7:44:29:00:E9:29:10:E7:42:83:20:03:35",
+        "D0:AE:3C:E8:51:F1:AA:FE:FE:11:11:1C:39:3A:A7:3D:B3:F5:12:BA:3D:A9:59:D5:88:98:7E:35:93:9D:A5:8D"
+      ]
+    }
+  }
+]
